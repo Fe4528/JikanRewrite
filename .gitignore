@@ -2,7 +2,7 @@
 .vs
 .npm
 .cache
-data/
+data/*
 config.json
 node_modules/
 plans.txt
