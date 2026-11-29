@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, ActionRowBuilder } = require('discord.js');
+const { SlashCommandBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const { code_block } = require('#jikan/utils.js');
 const telemetry = require('#jikan/telemetry.js');
 const path = require('path');
@@ -17,8 +17,8 @@ module.exports = {
                 .addComponents(
                     new ButtonBuilder()
                     .setLabel("Refresh")
-                    .setCustomId("JIKAN_TELEMETRY_REFRESH")
-                    .setStyle("Secondary")
+                    .setCustomId("JIKAN_BTN_TELEMETRY_REFRESH")
+                    .setStyle(ButtonStyle.Secondary)
                 )
             ]
         });

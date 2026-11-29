@@ -41,6 +41,7 @@ function getMyRankingString(lb_map, interaction, selected_scope) {
 }
 
 module.exports = {
+    category: "leaderboards",
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
     .setDescription('VC Time Leaderboards')

@@ -2,7 +2,11 @@ const { WebhookClient, EmbedBuilder, userMention, channelMention } = require('di
 const { getLocaleTranslation, ms_convert } = require('#jikan/utils.js');
 const JikanCache = require('#jikan/jikan_cache.js');
 
-const embedColors = {
+const dev_webhook = new WebhookClient({
+    url: process.env.DEVHOOK_URL
+})
+
+const embed_colors = {
     join: '#57F287',
     move: '#FEE75C',
     leave: '#ED4245'
@@ -30,7 +34,7 @@ class JikanWebhookManager {
         try {
             const guild_id = member.guild.id;
 
-            if (!embedColors[type]) {
+            if (!embed_colors[type]) {
                 console.log(`Invalid VC log type: ${type}`);
                 return;
             }
@@ -53,7 +57,7 @@ class JikanWebhookManager {
 
             const embed = new EmbedBuilder()
                 .setTitle(getLocaleTranslation(locale, 'webhook.title', getVCStateType(type, locale)))
-                .setColor(embedColors[type])
+                .setColor(embed_colors[type])
                 .setDescription(`${getLocaleTranslation(locale, 'common.user')}: ${userMention(member.id)}\n${member.user.username}`)
                 .setFooter({
                     text: `${getLocaleTranslation(locale, 'common.user_id')}: ${member.id}`
@@ -106,6 +110,10 @@ class JikanWebhookManager {
         } catch(e) {
             console.error('VC webhook error:', e);
         }
+    }
+
+    static async sendDevLog(payload) {
+        await dev_webhook.send(payload)
     }
 }
 

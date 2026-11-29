@@ -4,6 +4,7 @@ const path = require('path');
 const JikanMySQLDatabase = require("#jikan/jikan_mysql_manager.js");
 
 module.exports = {
+    category: "user_settings",
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
     .setDescription(getLocaleTranslation('en-US', 'commands.public.hideme.description'))

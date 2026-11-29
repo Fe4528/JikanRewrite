@@ -33,8 +33,24 @@ class JikanTempTime {
         server.set(params.user_id, {
             user_id: params.user_id,
             user_name: params.user_name,
-            vc_time: params.vc_time
+            vc_time: params.vc_time,
+            elapsed_ms: params.elapsed_ms ?? 0,
+            channel_id: params.channel_id ?? null,
+            session_id: params.session_id ?? null,
+            startup_unconfirmed: params.startup_unconfirmed ?? false
         });
+    }
+
+    static getAllSessions() {
+        const sessions = [];
+
+        for (const [guild_id, server] of this.#servers) {
+            for (const session of server.values()) {
+                sessions.push({ guild_id, session });
+            }
+        }
+
+        return sessions;
     }
 
     /**

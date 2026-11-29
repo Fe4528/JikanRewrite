@@ -5,6 +5,7 @@ const JikanMySQLDatabase = require('#jikan/jikan_mysql_manager.js');
 const path = require('path');
 
 module.exports = {
+    category: "user_settings",
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
     .setDescription('Reset your accumulated VC time')

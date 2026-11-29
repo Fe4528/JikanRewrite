@@ -4,6 +4,7 @@ const helper_methods = /** @type {const} */([
     "add_user",
     "check_if_user_is_hidden",
     "create_server_data",
+    'finalize_user_session',
     "get_all_user_time",
     "get_ban_list",
     "get_both_user_time",

@@ -2,6 +2,7 @@
 .vs
 .npm
 .cache
+data/
 config.json
-node_modules
+node_modules/
 plans.txt

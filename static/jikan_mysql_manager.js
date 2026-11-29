@@ -2,6 +2,25 @@ const mysql = require("mysql2/promise");
 const { JikanDBError, consoleColor, ms_convert } = require('#jikan/utils.js');
 const telemetry = require("#jikan/telemetry.js");
 
+const allowed_settings = Object.freeze([
+    'server_locale',
+    'leaderboard_name',
+    'log_channel',
+    'ignored_role',
+    'webhook_url'
+]);
+
+const sort_columns = Object.freeze({
+    vc_time: 'vc_time',
+    user_id: 'user_id',
+    user_name: 'user_name'
+});
+
+const sort_orders = Object.freeze({
+    asc: 'asc',
+    desc: 'desc'
+});
+
 class JikanMySQLDatabase {
     static #pool = mysql.createPool({
         host: process.env.MYSQL_ENDPOINT,
@@ -14,6 +33,7 @@ class JikanMySQLDatabase {
         queueLimit: 0
     });
 
+    //#region ping
     static async ping() {
         const start = Date.now();
 
@@ -21,13 +41,15 @@ class JikanMySQLDatabase {
 
         return Date.now() - start;
     }
+    //#endregion
 
     /**
-     * Add user in global index (not GlobalLeaderboards)
-     * @param {object} params
-     * @param {string} params.user_id
-     * @param {string} params.user_name
+    - Add user in global index (not GlobalLeaderboards)
+    - @param {object} params
+    - @param {string} params.user_id
+    - @param {string} params.user_name
      */
+    //#region addUser
     static async addUser(params) {
         try {
              await this.#pool.execute('insert ignore into JikanUser (user_id, user_name, is_hidden) values (?, ?, ?)', [
@@ -43,11 +65,13 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Create data for this guild
-     * @param {string} id
+    - Create data for this guild
+    - @param {string} id
      */
+    //#region createServerData
     static async createServerData(id) {
         let connection;
 
@@ -67,7 +91,9 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
+    //#region checkIfUserIsHidden
     static async checkIfUserIsHidden(id) {
         try {
             const [rows] = await this.#pool.query(
@@ -84,12 +110,110 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
+
+    //#region finalizeUserSession
+    static async finalizeUserSession(params) {
+        if (
+            !params.user_id ||
+            !params.user_name ||
+            !params.guild_id ||
+            !params.session_id ||
+            !Number.isSafeInteger(params.duration_ms) ||
+            params.duration_ms <= 0
+        ) {
+            throw new JikanDBError('Invalid finalizeUserSession parameters');
+        }
+
+        const connection = await this.#pool.getConnection();
+
+        try {
+            await connection.beginTransaction();
+            await connection.execute(`
+                insert ignore into JikanSessionReceipts (
+                    user_id,
+                    server_id,
+                    last_session_id
+                ) values (?, ?, null)
+            `, [
+                params.user_id,
+                params.guild_id
+            ]);
+
+            const [rows] = await connection.execute(`
+                select last_session_id
+                from JikanSessionReceipts
+                where user_id = ? and server_id = ?
+                for update
+            `, [
+                params.user_id,
+                params.guild_id
+            ]);
+
+            if (!rows.length) {
+                throw new Error('Unable to retrieve session receipt');
+            }
+
+            const already_processed =
+                rows[0].last_session_id === params.session_id;
+
+            if (!already_processed) {
+                await connection.execute(`
+                    insert into JikanGuildLeaderboard (
+                        user_id,
+                        user_name,
+                        vc_time,
+                        server_id
+                    ) values (?, ?, ?, ?)
+                    on duplicate key update
+                        vc_time = vc_time + ?,
+                        user_name = ?
+                `, [
+                    params.user_id,
+                    params.user_name,
+                    params.duration_ms,
+                    params.guild_id,
+                    params.duration_ms,
+                    params.user_name
+                ]);
+
+                await connection.execute(`
+                    update JikanSessionReceipts
+                    set last_session_id = ?
+                    where user_id = ? and server_id = ?
+                `, [
+                    params.session_id,
+                    params.user_id,
+                    params.guild_id
+                ]);
+            }
+
+            await connection.commit();
+
+            telemetry.log('finalize_user_session', '_calls');
+
+            return { already_processed };
+
+        } catch (e) {
+            await connection.rollback().catch(() => {});
+
+            telemetry.log('finalize_user_session', '_errors');
+
+            if (e instanceof JikanDBError) throw e;
+            throw new JikanDBError(e.message);
+
+        } finally {
+            connection.release();
+        }
+    }
+    //#endregion
 
     /**
-     * Get all user time
-     * @param {string} user_id - user id
-     * @param {string} guild_id - the guild id
+    - Get all user time
+    - @param {string} user_id - user id
+    - @param {string} guild_id - the guild id
      */
+    //#region getAllUserTime
     static async getAllUserTime(user_id, guild_id) {
         try {
             const [rows] = await this.#pool.query(
@@ -113,10 +237,12 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Get banlist
+- Get banlist
      */
+    //#region getBanList
     static async getBanList() {
         try {
             const [rows] = await this.#pool.query(
@@ -132,15 +258,17 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Used for the compare command
-     * @param {object} params
-     * @param {string} params.server_id Server ID
-     * @param {string} params.uid_1 User 1
-     * @param {string} params.uid_2 User 2
-     * @param {string} scope
+    - Used for the compare command
+    - @param {object} params
+    - @param {string} params.server_id Server ID
+    - @param {string} params.uid_1 User 1
+    - @param {string} params.uid_2 User 2
+    - @param {string} scope
      */
+    //#region getBothUserTime
     static async getBothUserTime(params, scope) {
     try {
         let query = `
@@ -166,13 +294,14 @@ class JikanMySQLDatabase {
             throw e;
         }
     }
+    //#endregion
 
     /**
-     * Get IDs of users that are hidden from leaderboard.
-     *
-     * @param {string[]} user_ids - User ID
-     * @returns {Set<string>} A set containing hidden user IDs.
+    - Get IDs of users that are hidden from leaderboard
+    - @param {string[]} user_ids - User ID
+    - @returns {Set<string>} A set containing hidden user IDs
      */
+    //#region getHiddenUsers
     static async getHiddenUsers(user_ids) {
         if (!user_ids.length) return new Set();
 
@@ -192,7 +321,9 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
+    //#region getGuildSettings
     static async getGuildSettings(id) {
         try {
             const [rows] = await this.#pool.query(
@@ -210,23 +341,29 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Get leaderboard
-     * 
-     * @param {object} obj 
-     * @param {string} obj.type Type of scope (global or local)
-     * @param {string} obj.guild_id The ID of the server
-     * @param {string} obj.value [Sorting] What value to sort
-     * @param {string} obj.order [Sorting] Sort list (asc or desc)
+    - Get leaderboard
+    - 
+    - @param {object} obj 
+    - @param {string} obj.type Type of scope (global or local)
+    - @param {string} obj.guild_id The ID of the server
+    - @param {string} obj.value [Sorting] What value to sort
+    - @param {string} obj.order [Sorting] Sort list (asc or desc)
      */
     // type, guild_id = null, value = "vc_time", order = "desc"
+    //#region getLeaderboardFrom
     static async getLeaderboardFrom(obj) {
         try {
             const user_selected_type = obj.type.toUpperCase();
 
             let query = ``;
             let params = [];
+
+            if(!Object.hasOwn(sort_columns, obj.value) || !Object.hasOwn(sort_orders, obj.order)) {
+                throw new JikanDBError("Invalid leaderboard sorting parameters");
+            }
 
             if (user_selected_type === "GLOBAL") {
                 query = `select 
@@ -237,7 +374,7 @@ class JikanMySQLDatabase {
                     from JikanGuildLeaderboard lb
                     left join JikanUser u on u.user_id = lb.user_id
                     group by lb.user_id
-                    order by vc_time ${obj.order}`;
+                    order by ${sort_columns[obj.value]} ${sort_orders[obj.order]}`;
             } else {
                 query = `select 
                         lb.*,
@@ -245,7 +382,7 @@ class JikanMySQLDatabase {
                     from JikanGuildLeaderboard lb
                     left join JikanUser u on u.user_id = lb.user_id
                     where lb.server_id = ?
-                    order by ${obj.value} ${obj.order}`;
+                    order by lb.${sort_columns[obj.value]} ${sort_orders[obj.order]}`;
 
                 params.push(obj.guild_id);
             }
@@ -260,11 +397,13 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Get the language set for the server
-     * @param {string} id 
+    - Get the language set for the server
+    - @param {string} id 
      */
+    //#region getServerLocale
     static async getServerLocale(id) {
         try {
             const [rows] = await this.#pool.query(
@@ -280,22 +419,47 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
+
+    //#region initializeSessionReceipts
+    static async initializeSessionReceipts() {
+        try {
+            await this.#pool.execute(`
+                create table if not exists JikanSessionReceipts (
+                    user_id varchar(30) not null,
+                    server_id varchar(30) not null,
+                    last_session_id char(36) default null,
+                    primary key (user_id, server_id)
+                ) engine = InnoDB
+            `);
+
+            const [rows] = await this.#pool.execute(`
+                select TABLE_NAME, ENGINE
+                from information_schema.TABLES
+                where table_name = lower("JikanGuildLeaderboard")
+            `,); // windows bullshit (lowercase tables for some reason)
+
+            if (!rows.length ||
+                rows[0].ENGINE?.toUpperCase() !== 'INNODB') {
+                throw new Error(
+                    'JikanGuildLeaderboard must use the InnoDB storage engine.'
+                );
+            }
+
+        } catch (e) {
+            throw new JikanDBError(e.message);
+        }
+    }
+    //#endregion
 
     /**
-     * Sets a single guild configuration setting
-     * @param {string} id - Server ID.
-     * @param {'server_locale'|'leaderboard_name'|'log_channel'|'ignored_role'|'webhook_url'} setting - Setting to update
-     * @param {string|null} value - New value for the setting
+    - Sets a single guild configuration setting
+    - @param {string} id - Server ID.
+    - @param {'server_locale'|'leaderboard_name'|'log_channel'|'ignored_role'|'webhook_url'} setting - Setting to update
+    - @param {string|null} value - New value for the setting
      */
+    //#region setGuildSetting
     static async setGuildSetting(id, setting, value) {
-        const allowedSettings = [
-            'server_locale',
-            'leaderboard_name',
-            'log_channel',
-            'ignored_role',
-            'webhook_url'
-        ];
-
         const settings = typeof setting === 'string'
             ? { [setting]: value }
             : setting;
@@ -305,7 +469,7 @@ class JikanMySQLDatabase {
         if (!entries.length) return;
 
         for (const [key] of entries) {
-            if (!allowedSettings.includes(key)) {
+            if (!allowed_settings.includes(key)) {
                 throw new JikanDBError(`Invalid guild setting: ${key}`);
             }
         }
@@ -330,7 +494,9 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
+    //#region setUserHiddenStatus
     static async setUserHiddenStatus(id, username, is_hidden) {
         try {
             await this.#pool.query(
@@ -349,17 +515,19 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Update user VC time
-     * @param {object} params
-     * @param {string} params.current_time The user's accumulated time
-     * @param {string} params.guild_id Guild ID
-     * @param {string} params.id User ID
-     * @param {string} params.mode Mode of transaction to
-     * @param {string} params.user_name User name
-     * 
+    - Update user VC time
+    - @param {object} params
+    - @param {string} params.current_time The user's accumulated time
+    - @param {string} params.guild_id Guild ID
+    - @param {string} params.id User ID
+    - @param {string} params.mode Mode of transaction to
+    - @param {string} params.user_name User name
+    - 
      */
+    //#region updateUserTime
     static async updateUserTime(params) {
         try {
             if (
@@ -398,14 +566,16 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Reset a user's accumulated VC time
-     * @param {string} user_id
-     * @param {'LOCAL'|'GLOBAL'} scope
-     * @param {string} guild_id Required for LOCAL scope
-     * @returns {number} Number of leaderboard entries deleted
+    - Reset a user's accumulated VC time
+    - @param {string} user_id
+    - @param {'LOCAL'|'GLOBAL'} scope
+    - @param {string} guild_id Required for LOCAL scope
+    - @returns {number} Number of leaderboard entries deleted
      */
+    //#region resetUserTime
     static async resetUserTime(user_id, scope, guild_id = null) {
         try {
             if (!user_id || !['LOCAL', 'GLOBAL'].includes(scope)) {
@@ -445,12 +615,14 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 
     /**
-     * Check if user exists globally
-     * @param {string} user_id
-     * @returns {boolean}
+    - Check if user exists globally
+    - @param {string} user_id
+    - @returns {boolean}
      */
+    //#region userExists
     static async userExists(user_id) {
 
         try {
@@ -467,6 +639,7 @@ class JikanMySQLDatabase {
             throw new JikanDBError(e.message);
         }
     }
+    //#endregion
 }
 
 module.exports = JikanMySQLDatabase;

@@ -4,6 +4,7 @@ const { getLocaleTranslation, code_block, localizationTemplate } = require('#jik
 const path = require('path');
 
 module.exports = {
+    category: "general",
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
     .setDescription('about Jikan')
@@ -22,12 +23,12 @@ module.exports = {
         .addComponents([
             new ButtonBuilder()
             .setStyle(ButtonStyle.Link)
-            .setLabel("Invite")
+            .setLabel(getLocaleTranslation(interaction.jikan_server_locale, 'common.invite'))
             .setURL("https://discord.com/api/oauth2/authorize?client_id=1127552783848058890&permissions=537133056&scope=bot%20applications.commands"),
             
             new ButtonBuilder()
             .setStyle(ButtonStyle.Link)
-            .setLabel("Website")
+            .setLabel(getLocaleTranslation(interaction.jikan_server_locale, 'common.website'))
             .setURL("https://ironworks.neocities.org/apps/Jikan"),
 
             new ButtonBuilder()
@@ -41,7 +42,11 @@ module.exports = {
                 new EmbedBuilder()
                 .setColor("ffffff")
                 .setTitle("Jikan")
-                .setDescription(`${getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', '@fe4528')}\n\n${getLocaleTranslation(interaction.locale, 'commands.public.about.embed.description.user_count', 'cannot find')}`)
+                .setDescription(
+                    `${getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', '@fe4528')}
+                    ${getLocaleTranslation(interaction.locale, 'commands.public.about.embed.description.user_count', 'Unavailable')}
+                    ${getLocaleTranslation(interaction.locale, 'commands.public.about.embed.description.looking_for_help_command', '/commands', '/help')}`
+                )
                 .addFields([
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.server_count.name'),
@@ -56,9 +61,13 @@ module.exports = {
                 ])
                 .addFields([
                     {
+                        name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.title'),
+                        value: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.description')
+                    },
+                    {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.name'),
                         value: code_block(
-                            `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_model', `${cpu_info.manufacturer} ${cpu_info.brand}`)}\n` +
+                            `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_model', cpu_info.brand)}\n` +
                             `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_usage_value', cpu_usage.currentLoad.toFixed(2))}%\n` +
                             `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.os_value', os_name)}`
                         )

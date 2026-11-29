@@ -40,7 +40,8 @@
 					"title": "Jikan",
 					"description": {
 						"creator": "Made by {0}",
-						"user_count": "User count: {0}"
+						"user_count": "User count: {0}",
+						"looking_for_help_command": "Looking for commands or how Jikan runs? Use {0} or {1}"
 					},
 					"fields": {
 						"server_count": {
@@ -54,8 +55,27 @@
 							"cpu_model": "CPU: {0}",
 							"cpu_usage_value": "CPU Usage: {0}",
 							"os_value": "OS: {0}"
+						},
+						"contribute": {
+							"title": "Contributing to Jikan",
+							"description": "Contributions are always welcome! You can help improve Jikan by adding or improving translations, reporting and fixing bugs, suggesting new features, or improving existing functionality. Visit our GitHub repository to get started. You can submit your changes through a pull request."
 						}
 					}
+				}
+			},
+			"commands": {
+				"description": "View available commands",
+				"embeds": {
+					"title": "Commands to use",
+					"title_dev": "Developer commands"
+				},
+				"command_sections": {
+					"general": "General",
+					"leaderboards": "Leaderboards",
+					"user_settings": "User Settings",
+					"utility": "Utility",
+					"other": "Other",
+					"developer": "Developer"
 				}
 			},
 			"comparewith": {
@@ -95,8 +115,26 @@
 						"current_language": "Current Language"
 					},
 					"translated_by": "Translated by: {0}"
+				},
+				"reset": {
+					"description": "Are you sure you want to reset all configuration for this server? The language will return to English, and the leaderboard name, log channel, and ignored role will be cleared. Leaderboards for this server will NOT be deleted.",
+					"responses": {
+						"success": "All server configurations have been reset.",
+						"cancelled": "Cancelled. No changes were made.",
+						"timeout": "Received no response. No changes were made.",
+						"webhook_cleanup_warning": "The configuration was reset, but the pervious logging webhook could not be deleted."
+					}
 				}
 
+			},
+			"donate": {
+				"description": "Support Jikan",
+				"embed": {
+					"paragraph1": "{0}, Jikan started as a personal project built around a simple idea: tracking how much time people spend hanging out in voice channels.",
+					"paragraph2": "Maintaining a project like this takes time and resources. Contributions help support hosting, ongoing maintenances, and future development.",
+					"paragraph3": "Jikan is 100% free to use, no subscriptions required. If you enjoy using the bot and would like to support its continued development and hosting, donations are greatly appreciated through Ko-fi. (the button below)",
+					"paragraph4": "This is completely optional. If you cannot afford spending/just don't want to throw money, you can spread the word about Jikan!"
+				}
 			},
 			"hideme": {
 				"description": "Hide yourself from leaderboards"
@@ -236,7 +274,7 @@
 
 		"invite": "Invite",
 		"website": "Website",
-		"github": "GitHub",
+		"donate": "Donate",
 
 		"asc": "Ascending",
 		"desc": "Descending",
