@@ -1,7 +1,7 @@
 # Jikan
 [![made-with-javascript](https://img.shields.io/badge/Made%20in-JavaScript-eadc1a.svg)](https://www.javascript.com)
 [![CodeFactor](https://www.codefactor.io/repository/github/fe4528/jikanrewrite/badge/main)](https://www.codefactor.io/repository/github/fe4528/jikanrewrite/overview/main)
-[![min-node-version](https://img.shields.io/badge/node%20req.-20.22.13+-02a262.svg)](https://nodejs.org/)</br>
+[![min-node-version](https://img.shields.io/badge/node%20req.-22.13+-02a262.svg)](https://nodejs.org/)</br>
 [![GitHub commits](https://badgen.net/github/commits/Fe4528/JikanRewrite)](https://github.com/Fe4528/JikanRewrite/commit/)
 [![GitHub latest commit](https://badgen.net/github/last-commit/Fe4528/JikanRewrite)](https://github.com/Fe4528/JikanRewrite/commit/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/Fe4528/JikanRewrite.svg)](https://github.com/Fe4528/JikanRewrite/pull/)
@@ -92,7 +92,7 @@ content: "こんにちは{0}さん" // has dynamic variable
 If you ever decide to self-host, you'll need the following:
 
 ### Requirements
-- [Node.js](https://nodejs.org/) v20 or later.
+- [Node.js](https://nodejs.org/) v22.13+ or later.
 - A MySQL database.
 - A Discord application and bot token.
 - A server or machine capable of running Node.js.

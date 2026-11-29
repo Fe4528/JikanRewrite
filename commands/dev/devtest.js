@@ -5,8 +5,7 @@ const path = require('path');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription(getLocaleTranslation('en-US', 'commands.dev.devtest.description'))
-    .setDescriptionLocalizations(localizationTemplate('commands.dev.devtest.description')),
+    .setDescription("[DEV] Dev command test"),
     async run(client, interaction) {
         interaction.reply("dev test");
     }

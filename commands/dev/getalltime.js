@@ -6,7 +6,7 @@ const path = require('path');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription(getLocaleTranslation('en-US', 'commands.public.mystats.description')),
+    .setDescription("Get only your stats"),
     async run(client, interaction) {
         const time = await JikanMySQLDatabase.getAllUserTime(interaction.user.id, interaction.guildId);
         const time_now = Date.now();

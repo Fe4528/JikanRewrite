@@ -6,7 +6,7 @@ const path = require('path');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription('gettables'),
+    .setDescription('[DEV] get all dataabase tables'),
     async run(client, interaction) {
         const tables = await JikanMySQLDatabase.getTableNames();
 

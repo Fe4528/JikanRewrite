@@ -34,7 +34,7 @@ create table JikanSessionReceipts (
     server_id varchar(30) not null,
     last_session_id char(36) default null,
     primary key (user_id, server_id)
-)
+) engine = InnoDB;
 
 /* 
 ONLY RUN THE ABOVE. BELOW ARE JUST FOR DEBUG PURPOSES

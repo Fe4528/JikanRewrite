@@ -6,12 +6,10 @@ const path = require('path');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription(getLocaleTranslation('en-US', 'commands.dev.getuser.description'))
-    .setDescriptionLocalizations(localizationTemplate('commands.dev.getuser.description'))
+    .setDescription("[DEV] Get user")
     .addStringOption(i => i
         .setName('user_id')
-        .setDescription(getLocaleTranslation('en-US', 'commands.dev.getuser.options.user_id.description'))
-        .setDescriptionLocalizations(localizationTemplate('commands.dev.getuser.options.user_id.description'))
+        .setDescription("ID of user")
         .setRequired(true)
     ),
     async run(client, interaction) {

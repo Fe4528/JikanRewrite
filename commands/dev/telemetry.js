@@ -6,7 +6,7 @@ const path = require('path');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription('Telemetry for Jikan MySQL Manager'),
+    .setDescription('[DEV] Telemetry for Jikan MySQL Manager'),
     async run(client, interaction) {
         const tele_result = await telemetry.getTelemetryResult();
 

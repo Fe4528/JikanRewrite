@@ -492,11 +492,10 @@ module.exports.restoreSessions = async (client, buffered_events, ensure_guild_ca
         }
 
         await reconcileVoiceCache();
+        await drainPendingFinalizations();
 
         if (buffered_events.length === 0) break;
-    }
-
-    await drainPendingFinalizations();
+    }    
 
     console.log(
         consoleColor(

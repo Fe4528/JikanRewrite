@@ -5,7 +5,7 @@ const JikanMySQLDatabase = require('#jikan/jikan_mysql_manager.js');
 module.exports = {
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription('command.description')
+    .setDescription('[DEV] simulate a guildCreate')
     .addStringOption(option => 
         option
         .setName('server_id')

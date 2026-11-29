@@ -436,8 +436,9 @@ class JikanMySQLDatabase {
             const [rows] = await this.#pool.execute(`
                 select TABLE_NAME, ENGINE
                 from information_schema.TABLES
-                where table_name = lower("JikanGuildLeaderboard")
-            `,); // windows bullshit (lowercase tables for some reason)
+                where TABLE_SCHEMA = database()
+                and lower(TABLE_NAME) = lower(?)
+            `, ["JikanGuildLeaderboard"]); // windows bullshit (lowercase tables for some reason)
 
             if (!rows.length ||
                 rows[0].ENGINE?.toUpperCase() !== 'INNODB') {

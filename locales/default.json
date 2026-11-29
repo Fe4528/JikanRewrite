@@ -6,32 +6,6 @@
 		"locale": "en-US"
 	},
 	"commands": {
-		"dev": {
-			"devtest": {
-				"description": "[DEV] developer testing command"
-			},
-			"getalltime": {
-				"description": "[DEV} get a user's all time"
-			},
-			"getuser": {
-				"description": "[DEV] get user by id",
-				"options": {
-					"user_id": {
-						"description": "id of the user to get"
-					}
-				}
-			},
-			"localetest": {
-				"embed": {
-					"title": "en-US title",
-					"description": "en-US description",
-					"missing": "Missing/not translated section"
-				}
-			},
-			"telemetry": {
-				"description": "[DEV] Send an updatable telemetry view"
-			}
-		},
 		"public": {
 			"about": {
 				"description": "About Jikan",
