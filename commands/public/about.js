@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle} = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags } = require('discord.js');
 const sysinfo = require('systeminformation');
 const { getLocaleTranslation, code_block, localizationTemplate } = require('#jikan/utils.js');
 const path = require('path');
@@ -10,7 +10,9 @@ module.exports = {
     .setDescription('about Jikan')
     .setDescriptionLocalizations(localizationTemplate('commands.public.about.description')),
     async run(client, interaction) {
-        await interaction.deferReply()
+        await interaction.deferReply({
+            flags: [MessageFlags.Ephemeral]
+        })
 
         const cpu_info = await sysinfo.cpu();
         const cpu_usage = await sysinfo.currentLoad();
@@ -23,18 +25,22 @@ module.exports = {
         .addComponents([
             new ButtonBuilder()
             .setStyle(ButtonStyle.Link)
-            .setLabel(getLocaleTranslation(interaction.jikan_server_locale, 'common.invite'))
+            .setLabel(getLocaleTranslation(locale, 'common.invite'))
             .setURL("https://discord.com/api/oauth2/authorize?client_id=1127552783848058890&permissions=537133056&scope=bot%20applications.commands"),
             
             new ButtonBuilder()
             .setStyle(ButtonStyle.Link)
-            .setLabel(getLocaleTranslation(interaction.jikan_server_locale, 'common.website'))
+            .setLabel(getLocaleTranslation(locale, 'common.website'))
             .setURL("https://ironworks.neocities.org/apps/Jikan"),
 
             new ButtonBuilder()
             .setStyle(ButtonStyle.Link)
             .setLabel("GitHub")
-            .setURL("https://github.com/Fe4528/JikanRewrite")
+            .setURL("https://github.com/Fe4528/JikanRewrite"),
+            new ButtonBuilder()
+            .setStyle(ButtonStyle.Link)
+            .setLabel(getLocaleTranslation(locale, 'common.donate'))
+            .setURL("https://ko-fi.com/fe4528")
         ])
 
         await interaction.editReply({
@@ -44,8 +50,8 @@ module.exports = {
                 .setTitle("Jikan")
                 .setDescription(
                     `${getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', '@fe4528')}
-                    ${getLocaleTranslation(interaction.locale, 'commands.public.about.embed.description.user_count', 'Unavailable')}
-                    ${getLocaleTranslation(interaction.locale, 'commands.public.about.embed.description.looking_for_help_command', '/commands', '/help')}`
+                    ${getLocaleTranslation(locale, 'commands.public.about.embed.description.user_count', 'Unavailable')}
+                    ${getLocaleTranslation(locale, 'commands.public.about.embed.description.looking_for_help_command', '</commands:1576681585963704332>', '/help')}`
                 )
                 .addFields([
                     {
@@ -62,7 +68,9 @@ module.exports = {
                 .addFields([
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.title'),
-                        value: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.description')
+                        value: `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph1')}\n
+                        ${getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph2')}
+                        `
                     },
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.name'),
@@ -74,7 +82,8 @@ module.exports = {
                     }
                 ])
             ],
-            components: [buttons]
+            components: [buttons],
+            flags: [MessageFlags.Ephemeral]
         });
     }
 }

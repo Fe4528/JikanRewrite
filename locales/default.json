@@ -32,7 +32,8 @@
 						},
 						"contribute": {
 							"title": "Contributing to Jikan",
-							"description": "Contributions are always welcome! You can help improve Jikan by adding or improving translations, reporting and fixing bugs, suggesting new features, or improving existing functionality. Visit our GitHub repository to get started. You can submit your changes through a pull request."
+							"paragraph1": "Contributions are always welcome! You can help improve Jikan by adding or improving translations, reporting and fixing bugs, suggesting new features, or improving existing functionality.",
+							"paragraph2": "Visit our GitHub repository to get started. You can submit your changes through a pull request."
 						}
 					}
 				}
