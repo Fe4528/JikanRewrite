@@ -245,6 +245,16 @@ module.exports = {
                         selected_guild_id = value;
                         session_page = 0;
                     }
+
+                    if (
+                        value === '__previous_guild_page' ||
+                        value === '__next_guild_page'
+                    ) {
+                        const guilds = getGuildSessions(client);
+
+                        selected_guild_id = guilds[guild_page * GUILDS_PER_PAGE]?.id ?? null;
+                        session_page = 0;
+                    }
                 }
                 else if (i.isButton()) {
                     if (i.customId === 'temptime_previous') {
