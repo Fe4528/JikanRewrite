@@ -6,27 +6,26 @@ const NOVC = process.argv.includes("--novc") || process.argv.includes("-nv");
 const DEV = process.argv.includes("--dev") || process.argv.includes("-d");
 const NOINTERACTION = process.argv.includes("--noint") || process.argv.includes("-ni");
 
-if (process.argv.length > 0) {
-    if (process.argv.includes("--help") || process.argv.includes("-h")) {
-        console.log(
-            `Arguments:
-            --novc\t-nv\t\tdisable vc state listening
-            --dev\t-d\t\tonly update the dev commands
-            --noint\t-ni\t\tignores all interactionCreate events
-            `
-        )
-        return 0
-    }
-
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
     console.log(
-        `Valid options detect:
-        NOVC:\t\t${NOVC}
-        DEV:\t\t${DEV}
-        NOINTERACTION:\t${NOINTERACTION}
+        `Arguments:
+        --novc\t-nv\t\tdisable vc state listening
+        --dev\t-d\t\tonly update the dev commands
+        --noint\t-ni\t\tignores all interactionCreate events
         `
-    );
-    //console.log(`Detected argument(s): ${process.argv.splice(2).join(" | ")}`)
+    )
+    process.exit(0);
 }
+
+console.log(
+    `Valid options detect:
+    NOVC:\t\t${NOVC}
+    DEV:\t\t${DEV}
+    NOINTERACTION:\t${NOINTERACTION}
+    `
+);
+//console.log(`Detected argument(s): ${process.argv.splice(2).join(" | ")}`)
+
 //#endregion
 
 const { REST, Routes, Client, MessageFlags, ActivityType, EmbedBuilder, Colors } = require('discord.js');
@@ -222,7 +221,7 @@ client.on('interactionCreate', async interaction => {
             await JikanWebhook.sendDevLog({
                 embeds: [
                     new EmbedBuilder()
-                    .setColor(Colors.Green)
+                    .setColor(Colors.Blurple)
                     .setDescription(`Used command: \`/${interaction.commandName}\` @ ${interaction.guildId}`)
                 ]
             })
@@ -268,7 +267,7 @@ client.on('interactionCreate', async interaction => {
             await JikanWebhook.sendDevLog({
                 embeds: [
                     new EmbedBuilder()
-                    .setColor(Colors.Green)
+                    .setColor(Colors.Blurple)
                     .setDescription(`Used button: \`${interaction.customId}\` @ ${interaction.guildId}`)
                 ]
             })
@@ -309,7 +308,7 @@ client.on('interactionCreate', async interaction => {
             await JikanWebhook.sendDevLog({
                 embeds: [
                     new EmbedBuilder()
-                    .setColor(Colors.Green)
+                    .setColor(Colors.Blurple)
                     .setDescription(`Used modal: \`${interaction.customId}\` @ ${interaction.guildId}`)
                 ]
             })
