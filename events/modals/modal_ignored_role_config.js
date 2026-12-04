@@ -45,7 +45,7 @@ module.exports = {
         });
 
         const response_text = role_id
-            ? getLocaleTranslation(interaction.jikan_server_locale, `modals.config.${this.custom_id}.responses.success`, roleMention(role_id))
+            ? getLocaleTranslation(interaction.jikan_server_locale, 'modals.config.JIKAN_MODAL_IGNORED_ROLE_CONFIG.responses.success', roleMention(role_id))
             : getLocaleTranslation(interaction.jikan_server_locale, 'common.config_reset');
 
         await interaction.followUp({

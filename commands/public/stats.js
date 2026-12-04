@@ -22,6 +22,7 @@ module.exports = {
         await interaction.deferReply();
 
         const target_user = interaction.options.getUser('user') || interaction.user
+        const execute_time = Date.now()
 
         if (target_user.bot) {
             interaction.editReply(getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.stats.bot_user'));
@@ -45,7 +46,7 @@ module.exports = {
             },
             {
                 name: getLocaleTranslation(interaction.jikan_server_locale, "commands.public.stats.embed.realtime_this_guild"),
-                value: code_block(user_temp_time ? ms_convert(Date.now() - user_temp_time.vc_time, interaction.jikan_server_locale) : getLocaleTranslation(interaction.jikan_server_locale, "commands.public.stats.embed.not_in_vc")),
+                value: code_block(user_temp_time ? ms_convert(execute_time - user_temp_time.vc_time, interaction.jikan_server_locale) : getLocaleTranslation(interaction.jikan_server_locale, "commands.public.stats.embed.not_in_vc")),
             }
         )
 

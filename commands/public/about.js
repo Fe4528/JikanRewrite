@@ -1,6 +1,6 @@
 const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags } = require('discord.js');
 const sysinfo = require('systeminformation');
-const { getLocaleTranslation, code_block, localizationTemplate } = require('#jikan/utils.js');
+const { getLocaleTranslation, code_block, localizationTemplate, joinNewLine } = require('#jikan/utils.js');
 const path = require('path');
 
 module.exports = {
@@ -49,9 +49,11 @@ module.exports = {
                 .setColor("ffffff")
                 .setTitle("Jikan")
                 .setDescription(
-                    `${getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', '@fe4528')}
-                    ${getLocaleTranslation(locale, 'commands.public.about.embed.description.user_count', 'Unavailable')}
-                    ${getLocaleTranslation(locale, 'commands.public.about.embed.description.looking_for_help_command', '</commands:1576681585963704332>', '/help')}`
+                    joinNewLine(
+                        getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', '@fe4528'),
+                        getLocaleTranslation(locale, 'commands.public.about.embed.description.user_count', 'Unavailable'),
+                        getLocaleTranslation(locale, 'commands.public.about.embed.description.looking_for_help_command', '</commands:1576681585963704332>', '/help')
+                    )
                 )
                 .addFields([
                     {
@@ -68,16 +70,19 @@ module.exports = {
                 .addFields([
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.title'),
-                        value: `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph1')}\n
-                        ${getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph2')}
-                        `
+                        value: joinNewLine(
+                            getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph1'),
+                            getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph2')
+                        )
                     },
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.name'),
                         value: code_block(
-                            `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_model', cpu_info.brand)}\n` +
-                            `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_usage_value', cpu_usage.currentLoad.toFixed(2))}%\n` +
-                            `${getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.os_value', os_name)}`
+                            joinNewLine(
+                                getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_model', cpu_info.brand),
+                                getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_usage_value', cpu_usage.currentLoad.toFixed(2)),
+                                getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.os_value', os_name)
+                            )
                         )
                     }
                 ])

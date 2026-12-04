@@ -1,4 +1,4 @@
-const { code_block, ms_convert, getLocaleTranslation, localizationTemplate, chunk } = require('#jikan/utils.js');
+const { code_block, ms_convert, getLocaleTranslation, localizationTemplate, chunk, joinNewLine } = require('#jikan/utils.js');
 const JikanTempTime = require('#jikan/jikan_temptime.js');
 const JikanMySQLDatabase = require('#jikan/jikan_mysql_manager.js');
 const JikanCache = require('#jikan/jikan_cache.js');
@@ -187,15 +187,16 @@ module.exports = {
                 );
             }
         } else {
-            leaderboard_contents = 
-                `:warning: ${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users',
-                getLocaleTranslation(interaction.jikan_server_locale, `leaderboard_titles.${selected_scope}`))} :warning:\n\n${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason')}\n\n${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_extra')}\n-# ${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_note')}\n
-                ${
-                    getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.sort_footer',
-                        getLocaleTranslation(interaction.jikan_server_locale, `common.${selected_value}`),
-                        getLocaleTranslation(interaction.jikan_server_locale, `common.${selected_order}`))
-                }
-                `;
+            leaderboard_contents = joinNewLine(
+                `:warning: ${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users', getLocaleTranslation(interaction.jikan_server_locale, `leaderboard_titles.${selected_scope}`))} :warning:\n`,
+                getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason') + "\n",
+                getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_extra')
+                `-# ${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_note')}\n`,
+                getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.sort_footer',
+                getLocaleTranslation(interaction.jikan_server_locale, `common.${selected_value}`),
+                getLocaleTranslation(interaction.jikan_server_locale, `common.${selected_order}`))
+
+            ) 
         }
 
         const myrank_value = getMyRankingString(lb_map, interaction, selected_scope);

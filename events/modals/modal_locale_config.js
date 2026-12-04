@@ -44,8 +44,8 @@ module.exports = {
         });
 
         const response_text = new_locale
-            ? getLocaleTranslation(new_locale, `modals.config.${this.custom_id}.responses.success`, new_locale)
-            : getLocaleTranslation(interaction.jikan_server_locale, `modals.config.${this.custom_id}.responses.reset`);
+            ? getLocaleTranslation(new_locale, 'modals.config.JIKAN_MODAL_LOCALE_CONFIG.responses.success', new_locale)
+            : getLocaleTranslation(interaction.jikan_server_locale, 'modals.config.JIKAN_MODAL_LOCALE_CONFIG.responses.reset');
 
         await interaction.followUp({
             content: response_text,

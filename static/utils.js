@@ -181,10 +181,12 @@ module.exports.buildConfigDashboard = (interaction) => {
 
     const embed = new EmbedBuilder()
     .setTitle(this.getLocaleTranslation(locale, 'commands.public.config.embeds.main.title'))
-    .setDescription(`
-        ${this.getLocaleTranslation(locale, 'commands.public.config.embeds.main.description')}
-        ${this.getLocaleTranslation(locale, 'commands.public.config.embeds.main.note')}
-    `)
+    .setDescription(
+        this.joinNewLine(
+            this.getLocaleTranslation(locale, 'commands.public.config.embeds.main.description'),
+            this.getLocaleTranslation(locale, 'commands.public.config.embeds.main.note')
+        )
+    )
     .addFields(
         {
             name: this.getLocaleTranslation(locale, 'commands.public.config.embeds.fields.current_language'),
@@ -241,4 +243,8 @@ module.exports.buildConfigDashboard = (interaction) => {
         row1: button_row1,
         row2: button_row2
     }
+}
+
+module.exports.joinNewLine = (...string) => {
+    return string.join("\n")
 }

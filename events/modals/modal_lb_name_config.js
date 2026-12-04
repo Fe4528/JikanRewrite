@@ -36,8 +36,8 @@ module.exports = {
         });
 
         const responseText = new_lb_name.length > 0
-            ? getLocaleTranslation(interaction.jikan_server_locale, `modals.config.${this.custom_id}.responses.success`, new_lb_name)
-            : getLocaleTranslation(interaction.jikan_server_locale, `modals.config.${this.custom_id}.responses.reset`);
+            ? getLocaleTranslation(interaction.jikan_server_locale, 'modals.config.JIKAN_MODAL_LB_NAME_CONFIG.responses.success', new_lb_name)
+            : getLocaleTranslation(interaction.jikan_server_locale, 'modals.config.JIKAN_MODAL_LB_NAME_CONFIG.responses.reset');
 
         await interaction.followUp({
             content: responseText,

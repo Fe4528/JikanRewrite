@@ -1,5 +1,5 @@
 const { SlashCommandBuilder, EmbedBuilder, MessageFlags, ActionRowBuilder, ButtonBuilder, ButtonStyle, time, TimestampStyles } = require('discord.js');
-const { getLocaleTranslation, localizationTemplate } = require('#jikan/utils.js');
+const { getLocaleTranslation, localizationTemplate, joinNewLine } = require('#jikan/utils.js');
 const path = require('path');
 
 module.exports = {
@@ -13,11 +13,14 @@ module.exports = {
         const embed = new EmbedBuilder()
             .setTitle(getLocaleTranslation(locale, 'commands.public.donate.description'))
             .setDescription(
-                `${getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph1', time(1688860800, TimestampStyles.RelativeTime))}\n
-                ${getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph2')}\n
-                ${getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph3')}\n
-                ${getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph4')}
-            `)
+                joinNewLine(
+                    getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph1', time(1688860800, TimestampStyles.RelativeTime)),
+                    getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph2'),
+                    getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph3'),
+                    getLocaleTranslation(locale, 'commands.public.donate.embed.paragraph4')
+                )
+
+            )
             .setFooter({
                 text: "- @fe4528"
             })

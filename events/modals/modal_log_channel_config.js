@@ -56,7 +56,7 @@ module.exports = {
                     await interaction.followUp({
                         content: getLocaleTranslation(
                             interaction.jikan_server_locale,
-                            `modals.config.${this.custom_id}.responses.success`,
+                            'modals.config.JIKAN_MODAL_LOG_CHANNEL_CONFIG.responses.success',
                             channelMention(channelId)
                         ),
                         flags: MessageFlags.Ephemeral
@@ -153,7 +153,7 @@ module.exports = {
         });
 
         const responseText = channelId ? 
-        getLocaleTranslation(interaction.jikan_server_locale, `modals.config.${this.custom_id}.responses.success`, channelMention(channelId)) :
+        getLocaleTranslation(interaction.jikan_server_locale, 'modals.config.JIKAN_MODAL_LOG_CHANNEL_CONFIG.responses.success', channelMention(channelId)) :
         getLocaleTranslation(interaction.jikan_server_locale, 'common.config_reset');
 
         await interaction.followUp({

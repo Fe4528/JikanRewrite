@@ -31,7 +31,7 @@ module.exports = {
 
         const response_text = getLocaleTranslation(
             interaction.jikan_server_locale,
-            `modals.config.${this.custom_id}.responses.${is_hidden ? 'success_hide' : 'success_not_hide'}`
+            `modals.config.JIKAN_MODAL_USER_LB_HIDE.responses.${is_hidden ? 'success_hide' : 'success_not_hide'}`
         );
 
         await interaction.editReply({
