@@ -149,6 +149,11 @@ async function processChange(guild, member, old_channel, new_channel, event_time
     try {
         // join
         if (new_channel && !old_channel) {
+            if (member.roles.cache.has(JikanCache.getServerIgnoredRoleCache(guild.id))) {
+                console.log(consoleColor('Detected ignored role in user', 'red'));
+                return;
+            }
+            
             let existing = server_temp.get(member.id);
 
             if (!existing) {

@@ -418,7 +418,7 @@ client.on('voiceStateUpdate', (os, ns) => {
     if (JikanCache.isBanIDExist(member.id) ||JikanCache.isBanIDExist(guild.id)) {
         return;
     }
-
+    
     if (os.channel === ns.channel) return;
 
     const received_at = Date.now();
