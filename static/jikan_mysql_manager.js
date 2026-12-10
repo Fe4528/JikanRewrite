@@ -374,7 +374,7 @@ class JikanMySQLDatabase {
                     from JikanGuildLeaderboard lb
                     left join JikanUser u on u.user_id = lb.user_id
                     group by lb.user_id
-                    order by ${sort_columns[obj.value]} ${sort_orders[obj.order]}`;
+                    order by ${sort_columns[obj.value]} ${sort_orders[obj.order]} limit 400`;
             } else {
                 query = `select 
                         lb.*,
