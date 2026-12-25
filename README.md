@@ -15,12 +15,12 @@ This is a complete rewrite of Jikan in discord.js v14 along with new added funct
 Jikan is a Discord bot designed to track the amount of time users spend in voice channels.
 
 Features:
-- VC Time tracking - Automatically tracks how long users stay connected to voice channels
+- VC time tracking - Automatically tracks how long users stay connected to voice channels
 - Local Leaderboards - View rankings in one server (the server where you use it)
-- Global Leaderboards - View all users' accumulated VC Time across all servers using JIkan
+- Global Leaderboards - View all users' accumulated VC time across all servers using JIkan
 - Realtime Tracking - View currently active vc sessions and their elapsed time
 - User statistics - Check your accumulated local and global time, and even your realtime stats (if you are in a vc)
-- User Comparison - Compare your VC Time with other members
+- User Comparison - Compare your VC time with other members
 - Privacy controls - Users can hide their identities from leaderboards.
 - Server configuration - Administrators can customize what features Jikan can offer in the server.
 
@@ -73,7 +73,7 @@ Just a quick note, dynamic variables look like this:<br>
 The 0 and 1s are to be replaced programatically, so:
 <pre>
 "Hello {0}" where {0} = "World"<br>--> "Hello World"<br>
-"Sorting by {0} from {1}." where {0} = "VC Time"; {1} = "Local Leaderboards"<br>--> "Sorting by VC Time from Local Leaderboards"
+"Sorting by {0} from {1}." where {0} = "VC time"; {1} = "Local Leaderboards"<br>--> "Sorting by VC time from Local Leaderboards"
 </pre>
 A mismatched key only counts if the translation file does not have the dynamic variable indication, or does not match the count of dynamic variables. example below:
 <pre>

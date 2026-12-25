@@ -1,6 +1,7 @@
 create table JikanUser (
     user_id varchar(30) primary key not null,
     user_name varchar(50) not null,
+    vc_time bigint not null,
     is_hidden bool default 0
 );
 

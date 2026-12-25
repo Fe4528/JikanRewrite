@@ -70,10 +70,8 @@ module.exports = {
                 .addFields([
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.title'),
-                        value: joinNewLine(
-                            getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph1'),
-                            getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph2')
-                        )
+                        value: getLocaleTranslation(locale, 'commands.public.about.embed.fields.contribute.paragraph1'),
+
                     },
                     {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.name'),

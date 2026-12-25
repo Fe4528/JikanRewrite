@@ -1,45 +1,21 @@
 {
 	"metadata": {
-		"_note": "Fill in the fields when translating.",
-		"translator": "機械翻訳（協力者募集）",
+		"_note": "翻訳時にフィールドを埋めてください。",
+		"translator": "DeepSeekによる機械翻訳",
 		"language": "日本語",
 		"locale": "ja"
 	},
 	"commands": {
-		"dev": {
-			"devtest": {
-				"description": "[DEV] 開発者向けテストコマンド"
-			},
-			"getalltime": {
-				"description": "[DEV] ユーザーの通算時間を取得"
-			},
-			"getuser": {
-				"description": "[DEV] IDでユーザーを取得",
-				"options": {
-					"user_id": {
-						"description": "取得するユーザーのID"
-					}
-				}
-			},
-			"localetest": {
-				"embed": {
-					"title": "ja-JPタイトル",
-					"description": "ja-JP 説明文"
-				}
-			},
-			"telemetry": {
-				"description": "[DEV] 更新可能なテレメトリビューを送信"
-			}
-		},
 		"public": {
 			"about": {
 				"description": "Jikanについて",
 				"embed": {
-					"_title_comment": "Title doesn't need translation",
+					"_title_comment": "タイトルは翻訳不要",
 					"title": "Jikan",
 					"description": {
 						"creator": "制作者: {0}",
-						"user_count": "ユーザー数: {0}"
+						"user_count": "ユーザー数: {0}",
+						"looking_for_help_command": "コマンドやJikanの使い方を探していますか？ {0} または {1} を使用してください"
 					},
 					"fields": {
 						"server_count": {
@@ -49,25 +25,44 @@
 							"name": "レイテンシ"
 						},
 						"hardware": {
-							"name": "役に立たない情報",
-							"cpu_value": "CPU: {0}",
+							"name": "おまけ情報",
+							"cpu_model": "CPU: {0}",
 							"cpu_usage_value": "CPU使用率: {0}",
 							"os_value": "OS: {0}"
+						},
+						"contribute": {
+							"title": "Jikanへの貢献",
+							"paragraph1": "貢献は大歓迎です！翻訳、バグ修正、新機能の提案などをGitHubのプルリクエストでお寄せください。"
 						}
 					}
+				}
+			},
+			"commands": {
+				"description": "利用可能なコマンドを表示",
+				"embeds": {
+					"title": "使用可能なコマンド",
+					"title_dev": "開発者用コマンド"
+				},
+				"command_sections": {
+					"general": "一般",
+					"leaderboards": "ランキング",
+					"user_settings": "ユーザー設定",
+					"utility": "ユーティリティ",
+					"other": "その他",
+					"developer": "開発者"
 				}
 			},
 			"comparewith": {
 				"description": "他のユーザーと時間を比較する",
 				"embeds": {
 					"self_compare": {
-						"title": "どうして自分と比べているんですか？"
+						"title": "なぜ自分自身と比較しているのですか？"
 					},
 					"bot_response": {
 						"title": "これは誰ですか？"
 					},
 					"success": {
-						"description": "{0}で比較中"
+						"description": "{0}での比較"
 					}
 				},
 				"options": {
@@ -75,7 +70,7 @@
 						"description": "比較するユーザーを選択"
 					},
 					"scope": {
-						"description": "比較に使うランキング"
+						"description": "どのランキングから比較するか"
 					}
 				}
 			},
@@ -85,7 +80,7 @@
 					"main": {
 						"title": "設定",
 						"description": "変更したい設定を選択してください。",
-						"note": "以下は、このサーバーの現在の設定です。"
+						"note": "以下はサーバーの現在の設定です。"
 					},
 					"fields": {
 						"current_lbname": "現在のランキング名",
@@ -94,10 +89,37 @@
 						"current_language": "現在の言語"
 					},
 					"translated_by": "翻訳者: {0}"
+				},
+				"reset": {
+					"description": "このサーバーのすべての設定をリセットしてもよろしいですか？言語は英語に戻り、ランキング名、ログチャンネル、除外ロールはクリアされます。このサーバーのランキングデータは削除されません。",
+					"responses": {
+						"success": "すべてのサーバー設定がリセットされました。",
+						"cancelled": "キャンセルしました。変更は行われていません。",
+						"timeout": "応答がありませんでした。変更は行われていません。",
+						"webhook_cleanup_warning": "設定はリセットされましたが、以前のログ用Webhookを削除できませんでした。"
+					}
+				}
+			},
+			"donate": {
+				"description": "Jikanを支援する",
+				"embed": {
+					"paragraph1": "{0}、Jikanは「人々がボイスチャンネルで過ごす時間を記録する」というシンプルなアイデアから始まった個人プロジェクトです。",
+					"paragraph2": "このようなプロジェクトを維持するには時間とリソースがかかります。寄付はホスティング、継続的なメンテナンス、今後の開発を支えるために役立てられます。",
+					"paragraph3": "Jikanは100%無料で使用でき、サブスクリプションは不要です。ボットを気に入り、開発やホスティングの継続を支援していただける場合は、Ko-fi（下のボタン）からの寄付をいただけると大変嬉しいです。",
+					"paragraph4": "寄付は完全に任意です。お金を払えない、または払いたくないという場合でも、Jikanを周りに広めていただけると助かります！"
+				}
+			},
+			"help": {
+				"description": "Jikanをはじめる",
+				"embed": {
+					"paragraph1": "私はVC時間を記録するDiscordボットです。すでにVCに参加している状態で招待された場合は、一度退出して再参加すると記録が始まります。",
+					"paragraph2": "{0}で自分のVC時間（ローカル、グローバル、リアルタイム）を確認し、{1}でサーバー内およびグローバルのランキングを表示できます。その他のコマンドは{2}で確認してください。",
+					"paragraph3": "サーバー管理者の方は、{0}を使用してボットの設定（言語、ランキング名、ログチャンネル、除外ロール）を表示・変更できます。",
+					"footer": "Jikanをご利用いただきありがとうございます！"
 				}
 			},
 			"hideme": {
-				"description": "自分をランキングから非表示にする"
+				"description": "ランキングから自分を非表示にする"
 			},
 			"leaderboards": {
 				"description": "VCランキングを表示",
@@ -106,7 +128,7 @@
 						"description": "表示するランキング"
 					},
 					"value": {
-						"description": "並び替えの項目"
+						"description": "並び替える項目"
 					},
 					"order": {
 						"description": "昇順または降順"
@@ -117,25 +139,40 @@
 					"no_users": "このランキングにはユーザーがいません",
 					"no_users_reason": "VCに参加してランキングに載りましょう！",
 					"no_users_reason_extra": "VCを退出した後にここに表示されます。",
-					"no_users_reason_note": "リアルタイムランキングを選択している場合は無視してください。すぐに表示されます。",
+					"no_users_reason_note": "リアルタイムランキングが選択されている場合は無視してください。すぐにここに表示されます",
 					"your_rank": "あなたの順位"
 				},
-				"footer_user_count": "{0}人のユーザー",
+				"footer_user_count": "{0} ユーザー",
 				"myrank_not_found": "見つかりません（データなし）"
 			},
+			"reset": {
+				"myself": {
+					"description": "自分の累計VC時間をリセットする",
+					"responses": {
+						"confirmation": "{0}のVC時間をリセットしてもよろしいですか？この操作は元に戻せません。",
+						"error": "VC時間のリセット中にエラーが発生しました。",
+						"success": "{0}のVC時間がリセットされました。"
+					}
+				},
+				"generic_responses": {
+					"timeout": "リセット確認がタイムアウトしました",
+					"cancel": "リセットをキャンセルしました"
+				}
+			},
 			"stats": {
-				"description": "自分または他のユーザーのVC時間を確認する",
+				"description": "自分または他のユーザーのVC時間を確認",
 				"options": {
 					"user": {
-						"description": "代わりに指定したユーザーのVC時間を確認"
+						"description": "代わりにこのユーザーのVC時間を確認"
 					}
 				},
 				"embed": {
 					"title": "{0}のVC時間",
 					"local_this_guild": "このサーバー内",
-					"realtime_this_guild": "リアルタイムVC（このサーバー内）",
+					"realtime_this_guild": "リアルタイムVC (このサーバー内)",
 					"not_in_vc": "先にVCに参加する必要があります"
-				}
+				},
+				"bot_user": "ボットは記録されません。"
 			}
 		}
 	},
@@ -155,27 +192,27 @@
 				"label_info": "このサーバーの除外ロールを設定します",
 				"input_placeholder": "選択できるロールは1つだけです。",
 				"responses": {
-					"success": "除外ロールを{0}に設定しました",
-					"reset": "除外ロールを解除しました。"
+					"success": "除外ロールを正常に設定しました: {0}",
+					"reset": "除外ロールを削除しました。"
 				}
 			},
 			"JIKAN_MODAL_LB_NAME_CONFIG": {
 				"title": "ランキング名",
 				"label_info": "このサーバーの新しいランキング名を入力してください。",
-				"disclaimer": "ランキング名の内容はチェックされません。入力内容にはご注意ください。",
-				"input_placeholder": "最大40文字",
+				"disclaimer": "ランキング名の入力内容はモデレーションされません。不適切な表現にご注意ください。",
+				"input_placeholder": "最大40文字。",
 				"responses": {
-					"success": "ランキング名を{0}に設定しました",
-					"reset": "ランキング名をリセットしました。"
+					"success": "ランキング名を正常に設定しました: {0}",
+					"reset": "ランキング名がリセットされました。"
 				}
 			},
 			"JIKAN_MODAL_LOCALE_CONFIG": {
 				"title": "言語",
-				"label_info": "ボットの言語を変更します",
+				"label_info": "ボットの言語を変更",
 				"input_placeholder": "言語を選択",
 				"responses": {
-					"success": "言語を{0}に設定しました",
-					"reset": "言語を英語（デフォルト）に戻しました。"
+					"success": "言語を正常に設定しました: {0}",
+					"reset": "言語をデフォルト（英語）にリセットしました。"
 				}
 			},
 			"JIKAN_MODAL_LOG_CHANNEL_CONFIG": {
@@ -183,15 +220,15 @@
 				"label_info": "このサーバーのログチャンネルを設定します。",
 				"input_placeholder": "選択できるチャンネルは1つだけです。",
 				"responses": {
-					"success": "ログチャンネルを{0}に設定しました",
-					"reset": "ログチャンネルを解除しました。"
+					"success": "ログチャンネルを正常に設定しました: {0}",
+					"reset": "ログチャンネルを削除しました。"
 				},
-				"create_reason": "{0}をログチャンネルとして設定しました",
-				"create_view_noperms": "ボットにこのチャンネルを閲覧する権限がありません。",
-				"create_webhook_noperms": "ボットにこのチャンネルでウェブフックを管理する権限がありません。"
+				"create_reason": "{0}をログチャンネルとして設定。",
+				"create_view_noperms": "チャンネルを表示する権限がありません。",
+				"create_webhook_noperms": "このチャンネルでWebhookを管理する権限がありません。"
 			},
 			"JIKAN_MODAL_USER_LB_HIDE": {
-				"title": "ランキングから非表示",
+				"title": "ランキングから非表示にする",
 				"label_info": "非表示にしますか？",
 				"user_status": {
 					"hidden": "非表示",
@@ -199,7 +236,7 @@
 				},
 				"responses": {
 					"success_hide": "すべてのランキングから非表示になりました。",
-					"success_not_hide": "すべてのランキングに表示されるようになりました。"
+					"success_not_hide": "すべてのランキングに再び表示されるようになりました。"
 				}
 			}
 		}
@@ -207,6 +244,7 @@
 	"common": {
 		"ok": "OK",
 		"cancel": "キャンセル",
+		"confirm": "確認",
 		"yes": "はい",
 		"no": "いいえ",
 
@@ -214,7 +252,11 @@
 		"user_id": "ユーザーID",
 		"user_name": "ユーザー名",
 		"user": "ユーザー",
-		"hidden_user": "非公開ユーザー",
+		"hidden_user": "非表示ユーザー",
+
+		"invite": "招待",
+		"website": "ウェブサイト",
+		"donate": "寄付",
 
 		"asc": "昇順",
 		"desc": "降順",
@@ -227,11 +269,12 @@
 
 		"status": "ステータス",
 		"error": "エラー",
-		"database_error": "データベースエラー",
 		"none": "なし",
 
-		"leave_blank_reset": "リセットするには空欄のままにしてください。",
-		"config_reset": "設定をリセットしました。",
+		"please_wait": "お待ちください",
+
+		"leave_blank_reset": "リセットするには空白のままにしてください。",
+		"config_reset": "設定がリセットされました。",
 		"config_cache_miss": "リセットするものがありませんでした。"
 	},
 	"leaderboard_titles": {
@@ -240,11 +283,12 @@
 		"local": "{0} | ローカルVCランキング"
 	},
 	"system": {
+		"database_error": "データベースエラー。",
 		"config_error": "設定中にエラーが発生しました。",
 		"banned_message": "このユーザーまたはサーバーはJikanの使用が許可されていません。",
-		"button_not_implemented": "このボタンは動作しません。もう押さないでください",
+		"button_not_implemented": "このボタンは動作しません。クリックするのをやめてください。",
 		"command_error": "コマンドの実行中にエラーが発生しました。",
-		"generic_error": "エラーが発生したため、処理を続行できません。",
+		"generic_error": "エラーが発生したため、処理を継続できません。",
 		"no_permissions": "続行するために必要な権限がありません。"
 	},
 	"time": {
@@ -260,7 +304,7 @@
 			"move": "移動",
 			"leave": "退出"
 		},
-		"title": "ボイスチャンネル{0}",
+		"title": "ボイスチャンネル {0}",
 		"embed": {
 			"channel": {
 				"from": "移動元",

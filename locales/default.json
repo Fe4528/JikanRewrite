@@ -32,8 +32,7 @@
 						},
 						"contribute": {
 							"title": "Contributing to Jikan",
-							"paragraph1": "Contributions are always welcome! You can help improve Jikan by adding or improving translations, reporting and fixing bugs, suggesting new features, or improving existing functionality.",
-							"paragraph2": "Visit our GitHub repository to get started. You can submit your changes through a pull request."
+							"paragraph1": "Contributions are welcome! Help with translations, bug fixes, or new features by submitting a pull request on GitHub."
 						}
 					}
 				}
@@ -111,6 +110,15 @@
 					"paragraph4": "This is completely optional. If you cannot afford spending/just don't want to throw money, you can spread the word about Jikan!"
 				}
 			},
+			"help": {
+				"description": "Get started with Jikan",
+				"embed": {
+					"paragraph1": "I am a discord bot that tracks your VC time. If I just have been invited while already in a VC, please rejoin so i can satrt tracking.",
+					"paragraph2": "Use {0} to view your VC time (local, global, and realtime), and {1} to see server and global rankings. For other commands, check {2}.",
+					"paragraph3": "If you're a server admin, use {0} to view and change the bot's settings (language, leaderboard name, log channel, and ignored role).",
+					"footer": "Thanks for using Jikan!"
+				}
+			},
 			"hideme": {
 				"description": "Hide yourself from leaderboards"
 			},
@@ -140,11 +148,11 @@
 			},
 			"reset": {
 				"myself": {
-					"description": "Reset your accumulated VC Time",
+					"description": "Reset your accumulated VC time",
 					"responses": { 
-						"confirmation": "Are you sure you want to reset your {0} VC Time? This action cannot be undone.",
-						"error": "An error occured while resetting your VC Time.",
-						"success": "Your {0} VC Time has been reset."
+						"confirmation": "Are you sure you want to reset your {0} VC time? This action cannot be undone.",
+						"error": "An error occured while resetting your VC time.",
+						"success": "Your {0} VC time has been reset."
 					}
 				},
 				"generic_responses": {
@@ -153,14 +161,14 @@
 				}
 			},
 			"stats": {
-				"description": "Check your or other's VC TIme",
+				"description": "Check your or other's VC tIme",
 				"options": {
 					"user": {
-						"description": "Check this user's VC Time instead"
+						"description": "Check this user's VC time instead"
 					}
 				},
 				"embed": {
-					"title": "{0}'s VC Time",
+					"title": "{0}'s VC time",
 					"local_this_guild": "In this server",
 					"realtime_this_guild": "Realtime VC (in this server)",
 					"not_in_vc": "Needs to be in a VC first"
@@ -241,7 +249,7 @@
 		"yes": "Yes",
 		"no": "No",
 
-		"vc_time": "VC Time",
+		"vc_time": "VC time",
 		"user_id": "User ID",
 		"user_name": "Username",
 		"user": "User",

@@ -44,7 +44,7 @@ module.exports = {
     category: "leaderboards",
     data: new SlashCommandBuilder()
     .setName(path.basename(__filename).split('.')[0])
-    .setDescription('VC Time Leaderboards')
+    .setDescription('VC time Leaderboards')
     .addStringOption(option => 
         option
         .setName('scope')
