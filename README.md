@@ -6,6 +6,8 @@
 [![GitHub latest commit](https://badgen.net/github/last-commit/Fe4528/JikanRewrite)](https://github.com/Fe4528/JikanRewrite/commit/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/Fe4528/JikanRewrite.svg)](https://github.com/Fe4528/JikanRewrite/pull/)
 
+Required Notice: Copyright 2026-present [Fe4528](https://github.com/Fe4528/JikanRewrite/tree/main)
+
 ## Repo Info
 This is a complete rewrite of Jikan in discord.js v14 along with new added functionalities.
 
