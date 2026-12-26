@@ -84,6 +84,9 @@ module.exports = {
                         )
                     }
                 ])
+                .setFooter({
+                    text: "PolyForm Noncommercial License 1.0.0"
+                })
             ],
             components: [buttons],
             flags: [MessageFlags.Ephemeral]
