@@ -6,7 +6,7 @@
 [![GitHub latest commit](https://badgen.net/github/last-commit/Fe4528/JikanRewrite)](https://github.com/Fe4528/JikanRewrite/commit/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/Fe4528/JikanRewrite.svg)](https://github.com/Fe4528/JikanRewrite/pull/)
 
-Required Notice: Copyright 2026-present [Fe4528.](https://github.com/Fe4528/JikanRewrite) This software is licensed under PolyForm Noncommercial License 1.0.0. The footer text "PolyForm Noncommercial License 1.0.0" must be retained in all copies or substantial portions of the software.
+Required Notice: Copyright 2026-present [Fe4528.](https://github.com/Fe4528/JikanRewrite) The footer text "PolyForm Noncommercial License 1.0.0" displayed in the bot's embeds is part of this Required Notice and must be retained.
 
 ## Repo Info
 This is a complete rewrite of Jikan in discord.js v14 along with new added functionalities.
