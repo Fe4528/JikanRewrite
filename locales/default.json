@@ -15,7 +15,8 @@
 					"description": {
 						"creator": "Made by {0}",
 						"user_count": "User count: {0}",
-						"looking_for_help_command": "Looking for commands or how Jikan runs? Use {0} or {1}"
+						"looking_for_help_command": "Looking for commands or how Jikan runs? Use {0} or {1}",
+						"version": "Version: {0}"
 					},
 					"fields": {
 						"server_count": {

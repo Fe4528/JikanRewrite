@@ -1,6 +1,7 @@
 const { WebhookClient, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, channelMention, roleMention } = require("discord.js");
 const JikanCache = require("#jikan/jikan_cache.js")
 const path = require("path");
+const fs = require('fs');
 const webhook = new WebhookClient({
     url: process.env.DEVHOOK_URL
 })
@@ -247,4 +248,18 @@ module.exports.buildConfigDashboard = (interaction) => {
 
 module.exports.joinNewLine = (...string) => {
     return string.join("\n")
+}
+
+module.exports.getGitVersion = () => {
+    let gitver;
+
+    if (!JikanCache.getGitVersion()) {
+        gitver = fs.readFileSync(path.join(__dirname, '..', '.git', 'refs', 'heads', 'main'), 'utf-8').trim().slice(0, 7);
+        console.log(gitver);
+        JikanCache.setGitVersion(gitver);
+    } else {
+        gitver = JikanCache.getGitVersion();
+    }
+    
+    return gitver;
 }

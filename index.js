@@ -107,6 +107,34 @@ const startup_voice_events = [];
 let checkpoint_timer = null;
 let pending_retry_timer = null;
 
+//#region replyWithError
+async function replyWithError(interaction, locale, e) {
+    const error_msg = `${getLocaleTranslation(locale, 'system.command_error')}\n${code_block(DEV ? (e.stack || e.message) : e.message)}`;
+
+    try {
+        if (!interaction.replied && !interaction.deferred) {
+            await interaction.reply({
+                content: error_msg,
+                flags: [MessageFlags.Ephemeral]
+            });
+        } else if (interaction.deferred) {
+            await interaction.editReply({
+                content: error_msg
+            });
+        } else {
+            await interaction.followUp({
+                content: error_msg,
+                flags: [MessageFlags.Ephemeral]
+            });
+        }
+    } catch (replyErr) {
+        console.error('Failed to send error reply:', replyErr);
+    }
+
+    console.log(e.stack || e);
+}
+//#endregion
+
 //#region ensure_guild_cached
 async function ensure_guild_cached(guild_id) {
     if (JikanCache.hasGuild(guild_id)) return true;
@@ -226,14 +254,7 @@ client.on('interactionCreate', async interaction => {
                 ]
             })
         } catch (e) {
-            if (!interaction.replied && !interaction.deferred) {
-                interaction.reply({
-                    content: `${getLocaleTranslation(locale, 'system.command_error')}\n${code_block(e.message)}`,
-                    flags: [MessageFlags.Ephemeral]
-                });
-            } else {
-                console.log(e.message);
-            }
+            await replyWithError(interaction, locale, e);
         }
     }
 
@@ -272,14 +293,7 @@ client.on('interactionCreate', async interaction => {
                 ]
             })
         } catch (e) {
-            if (!interaction.replied && !interaction.deferred) {
-                interaction.reply({
-                    content: `${getLocaleTranslation(locale, 'system.command_error')}\n${code_block(e.message)}`,
-                    flags: [MessageFlags.Ephemeral]
-                });
-            } else {
-                console.log(e.message);
-            }
+            await replyWithError(interaction, locale, e);
         }
     }
 
@@ -312,15 +326,8 @@ client.on('interactionCreate', async interaction => {
                     .setDescription(`Used modal: \`${interaction.customId}\` @ ${interaction.guildId}`)
                 ]
             })
-        } catch(e) {
-            if (!interaction.replied && !interaction.deferred) {
-                interaction.reply({
-                    content: `${getLocaleTranslation(locale, 'system.command_error')}\n${code_block(e.message)}`,
-                    flags: [MessageFlags.Ephemeral]
-                });
-            } else {
-                console.log(e.message);
-            }
+        } catch (e) {
+            await replyWithError(interaction, locale, e);
         }
     }
 })

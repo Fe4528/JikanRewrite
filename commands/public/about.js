@@ -2,6 +2,7 @@ const { SlashCommandBuilder, EmbedBuilder, ActionRowBuilder, ButtonBuilder, Butt
 const sysinfo = require('systeminformation');
 const { getLocaleTranslation, code_block, localizationTemplate, joinNewLine } = require('#jikan/utils.js');
 const path = require('path');
+const { getGitVersion } = require('#jikan/utils.js');
 
 module.exports = {
     category: "general",
@@ -50,8 +51,9 @@ module.exports = {
                 .setTitle("Jikan")
                 .setDescription(
                     joinNewLine(
-                        getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', '@fe4528'),
+                        getLocaleTranslation(locale, 'commands.public.about.embed.description.creator', `\`@fe4528\``),
                         getLocaleTranslation(locale, 'commands.public.about.embed.description.user_count', 'Unavailable'),
+                        getLocaleTranslation(locale, 'commands.public.about.embed.description.version', `\`${getGitVersion()}\``),
                         getLocaleTranslation(locale, 'commands.public.about.embed.description.looking_for_help_command', '</commands:1576681585963704332>', '/help')
                     )
                 )
@@ -77,7 +79,7 @@ module.exports = {
                         name: getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.name'),
                         value: code_block(
                             joinNewLine(
-                                getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_model', cpu_info.brand),
+                                getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_model', `${cpu_info.manufacturer} ${cpu_info.brand}`),
                                 getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.cpu_usage_value', cpu_usage.currentLoad.toFixed(2)),
                                 getLocaleTranslation(locale, 'commands.public.about.embed.fields.hardware.os_value', os_name)
                             )

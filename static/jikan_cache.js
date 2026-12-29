@@ -18,6 +18,8 @@ class JikanCache {
     static #server_webhook_url_cache = new Map();
     static #server_webhook_cache = new Map();
 
+    static #git_version = null;
+
     /**
      * Add ID to ban list cache
      * @param {string} id
@@ -80,6 +82,10 @@ class JikanCache {
     static addOrSetServerWebhookURL(id, url) {
         this.#server_webhook_url_cache.set(id, url);
         this.#server_webhook_cache.delete(id);
+    }
+
+    static getGitVersion() {
+        return this.#git_version
     }
 
     /**
@@ -305,6 +311,10 @@ class JikanCache {
                 this.#server_webhook_cache.set(id, s.webhook_object);
             }
         }
+    }
+
+    static setGitVersion(new_gitver) {
+        this.#git_version = new_gitver;
     }
 }
 
