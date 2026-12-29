@@ -25,9 +25,7 @@ function getMyRankingString(lb_map, interaction, selected_scope, my_rank = null)
     if (!mydata) {
         if (my_rank) {
             const mytime = ms_convert(my_rank.vc_time, interaction.jikan_server_locale);
-            const display_name = my_rank.is_hidden ?
-            getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') :
-            interaction.user.username;
+            const display_name = my_rank.is_hidden ? getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') : interaction.user.username;
             
             return `${my_rank.rank_pos}. ${display_name} - ${mytime}`;
         }
