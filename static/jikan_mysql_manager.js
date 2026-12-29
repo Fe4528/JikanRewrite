@@ -367,6 +367,11 @@ class JikanMySQLDatabase {
 
             let rows;
             let my_rank = null;
+            let global_order_expr;
+
+            if (obj.value === 'vc_time') global_order_expr = 'sum(lb.vc_time)';
+            else if (obj.value === 'user_id') global_order_expr = 'lb.user_id';
+            else if (obj.value === 'user_name') global_order_expr = 'max(lb.user_name)';
 
             if (user_selected_type === "GLOBAL") {
                 const [topRows] = await this.#pool.query(
@@ -378,7 +383,7 @@ class JikanMySQLDatabase {
                     from JikanGuildLeaderboard lb
                     left join JikanUser u on u.user_id = lb.user_id
                     group by lb.user_id
-                    order by ${col} ${dir}
+                    order by ${global_order_expr} ${dir}
                     limit 400`
                 );
                 rows = topRows;
@@ -393,7 +398,7 @@ class JikanMySQLDatabase {
                                 max(lb.user_name) as user_name,
                                 sum(lb.vc_time) as vc_time,
                                 max(u.is_hidden) as is_hidden,
-                                row_number() over (order by sum(lb.vc_time) ${dir}) as rank_pos
+                                row_number() over (order by ${global_order_expr} ${dir}) as rank_pos
                             from JikanGuildLeaderboard lb
                             left join JikanUser u on u.user_id = lb.user_id
                             group by lb.user_id

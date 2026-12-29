@@ -7,45 +7,34 @@ const { Pagination } = require('pagination.djs');
 const path = require('path');
 
 function formatLeaderboardRow(user, ranking, selected_scope, selected_value, locale) {
-    const display_time = (selected_scope === "realtime" && user.vc_time !== 0)
-        ? ms_convert(Date.now() - user.vc_time, locale)
-        : ms_convert(user.vc_time, locale);
-
+    const display_time = (selected_scope === "realtime" && user.vc_time !== 0) ? ms_convert(Date.now() - user.vc_time, locale) : ms_convert(user.vc_time, locale);
     const display_name = user.is_hidden ? getLocaleTranslation(locale, 'common.hidden_user') : user.user_name;
-    const display_id = selected_value === "user_id" && !user.is_hidden
-        ? `[${user.user_id}]`
-        : '';
+    const display_id = selected_value === "user_id" && !user.is_hidden ? `[${user.user_id}]` : '';
 
     return `${ranking}. ${display_name}${display_id} - ${display_time}`;
 }
 
-function getMyRankingString(lb_map, interaction, selected_scope, my_rank = null) {
+function getMyRankingString(lb_map, interaction, selected_scope, selected_value, my_rank = null) {
     const mydata = lb_map.get(interaction.user.id);
 
     if (!mydata) {
         if (my_rank) {
             const mytime = ms_convert(my_rank.vc_time, interaction.jikan_server_locale);
-            const display_name = my_rank.is_hidden ? getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') : interaction.user.username;
-            
-            return `${my_rank.rank_pos}. ${display_name} - ${mytime}`;
-        }
+            const display_name = my_rank.is_hidden ? getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') : (my_rank.user_name ?? interaction.user.username);
+            const display_id = selected_value === "user_id" && !my_rank.is_hidden ? ` [${my_rank.user_id}]` : '';
 
-        return getLocaleTranslation(
-            interaction.jikan_server_locale,
-            'commands.public.leaderboards.myrank_not_found'
-        );
+            return `${my_rank.rank_pos}. ${display_name}${display_id} - ${mytime}`;
+        }
+        return getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.myrank_not_found');
     }
 
     const { rank, data } = mydata;
-    const mytime = (selected_scope === "realtime" && data.vc_time !== 0) ? 
-    ms_convert(Date.now() - data.vc_time, interaction.jikan_server_locale) :
-    ms_convert(data.vc_time, interaction.jikan_server_locale);
 
-    const display_name = data.is_hidden ?
-    getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') :
-    interaction.user.username;
+    const mytime = (selected_scope === "realtime" && data.vc_time !== 0) ? ms_convert(Date.now() - data.vc_time, interaction.jikan_server_locale) : ms_convert(data.vc_time, interaction.jikan_server_locale);
+    const display_name = data.is_hidden ? getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') : interaction.user.username;
+    const display_id = selected_value === "user_id" && !data.is_hidden ? ` [${data.user_id}]` : '';
 
-    return `${rank}. ${display_name} - ${mytime}`;
+    return `${rank}. ${display_name}${display_id} - ${mytime}`;
 }
 
 module.exports = {
@@ -210,7 +199,7 @@ module.exports = {
             );
         }
 
-        const myrank_value = getMyRankingString(lb_map, interaction, selected_scope, my_rank);
+        const myrank_value = getMyRankingString(lb_map, interaction, selected_scope, selected_value, my_rank);
 
         let lb_entry_chunk;
         if (typeof leaderboard_contents != 'string') {
