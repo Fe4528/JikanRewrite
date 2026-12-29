@@ -358,15 +358,19 @@ class JikanMySQLDatabase {
         try {
             const user_selected_type = obj.type.toUpperCase();
 
-            let query = ``;
-            let params = [];
-
-            if(!Object.hasOwn(sort_columns, obj.value) || !Object.hasOwn(sort_orders, obj.order)) {
+            if (!Object.hasOwn(sort_columns, obj.value) || !Object.hasOwn(sort_orders, obj.order)) {
                 throw new JikanDBError("Invalid leaderboard sorting parameters");
             }
 
+            const col = sort_columns[obj.value];
+            const dir = sort_orders[obj.order];
+
+            let rows;
+            let my_rank = null;
+
             if (user_selected_type === "GLOBAL") {
-                query = `select 
+                const [topRows] = await this.#pool.query(
+                    `select
                         lb.user_id,
                         max(lb.user_name) as user_name,
                         sum(lb.vc_time) as vc_time,
@@ -374,25 +378,49 @@ class JikanMySQLDatabase {
                     from JikanGuildLeaderboard lb
                     left join JikanUser u on u.user_id = lb.user_id
                     group by lb.user_id
-                    order by ${sort_columns[obj.value]} ${sort_orders[obj.order]} limit 400`;
+                    order by ${col} ${dir}
+                    limit 400`
+                );
+                rows = topRows;
+
+                // if the requester is outside the top 400
+                if (obj.user_id && !rows.some(r => r.user_id === obj.user_id)) {
+                    const [rankRows] = await this.#pool.query(
+                        `select rank_pos, user_id, user_name, vc_time, is_hidden
+                        from (
+                            select
+                                lb.user_id,
+                                max(lb.user_name) as user_name,
+                                sum(lb.vc_time) as vc_time,
+                                max(u.is_hidden) as is_hidden,
+                                row_number() over (order by sum(lb.vc_time) ${dir}) as rank_pos
+                            from JikanGuildLeaderboard lb
+                            left join JikanUser u on u.user_id = lb.user_id
+                            group by lb.user_id
+                        ) ranked
+                        where user_id = ?
+                        limit 1`,
+                        [obj.user_id]
+                    );
+                    my_rank = rankRows[0] ?? null;
+                }
             } else {
-                query = `select 
+                const [localRows] = await this.#pool.query(
+                    `select
                         lb.*,
                         u.is_hidden
                     from JikanGuildLeaderboard lb
                     left join JikanUser u on u.user_id = lb.user_id
                     where lb.server_id = ?
-                    order by lb.${sort_columns[obj.value]} ${sort_orders[obj.order]}`;
-
-                params.push(obj.guild_id);
+                    order by lb.${col} ${dir}`,
+                    [obj.guild_id]
+                );
+                rows = localRows;
             }
 
-            const [rows] = await this.#pool.query(query, params);
-
             telemetry.log("get_leaderboard_from", "_calls");
-            return rows;
-        }
-        catch (e) {
+            return { rows, my_rank };
+        } catch (e) {
             telemetry.log("get_leaderboard_from", "_errors");
             throw new JikanDBError(e.message);
         }

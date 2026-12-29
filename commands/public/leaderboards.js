@@ -19,10 +19,19 @@ function formatLeaderboardRow(user, ranking, selected_scope, selected_value, loc
     return `${ranking}. ${display_name}${display_id} - ${display_time}`;
 }
 
-function getMyRankingString(lb_map, interaction, selected_scope) {
+function getMyRankingString(lb_map, interaction, selected_scope, my_rank = null) {
     const mydata = lb_map.get(interaction.user.id);
 
     if (!mydata) {
+        if (my_rank) {
+            const mytime = ms_convert(my_rank.vc_time, interaction.jikan_server_locale);
+            const display_name = my_rank.is_hidden ?
+            getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') :
+            interaction.user.username;
+            
+            return `${my_rank.rank_pos}. ${display_name} - ${mytime}`;
+        }
+
         return getLocaleTranslation(
             interaction.jikan_server_locale,
             'commands.public.leaderboards.myrank_not_found'
@@ -30,12 +39,13 @@ function getMyRankingString(lb_map, interaction, selected_scope) {
     }
 
     const { rank, data } = mydata;
+    const mytime = (selected_scope === "realtime" && data.vc_time !== 0) ? 
+    ms_convert(Date.now() - data.vc_time, interaction.jikan_server_locale) :
+    ms_convert(data.vc_time, interaction.jikan_server_locale);
 
-    const mytime = (selected_scope === "realtime" && data.vc_time !== 0)
-        ? ms_convert(Date.now() - data.vc_time, interaction.jikan_server_locale)
-        : ms_convert(data.vc_time, interaction.jikan_server_locale);
-
-    const display_name = data.is_hidden ? getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') : interaction.user.username;
+    const display_name = data.is_hidden ?
+    getLocaleTranslation(interaction.jikan_server_locale, 'common.hidden_user') :
+    interaction.user.username;
 
     return `${rank}. ${display_name} - ${mytime}`;
 }
@@ -120,18 +130,22 @@ module.exports = {
         const server_lb_name = JikanCache.getServerLBNameCache(interaction.guildId);
         const time_took = Date.now();
         
-        
         let lb;
+        let my_rank = null;
 
         await interaction.deferReply();
 
         if (selected_scope !== "realtime") {
-            lb = await JikanMySQLDatabase.getLeaderboardFrom({
+            const result = await JikanMySQLDatabase.getLeaderboardFrom({
                 type: selected_scope,
                 guild_id: guild.id,
                 value: selected_value,
-                order: selected_order
+                order: selected_order,
+                user_id: interaction.user.id
             });
+
+            lb = result.rows;
+            my_rank = result.my_rank;
         } else {
             lb = JikanTempTime.getSortedUsers(guild.id, {
                 value: selected_value,
@@ -198,7 +212,7 @@ module.exports = {
             );
         }
 
-        const myrank_value = getMyRankingString(lb_map, interaction, selected_scope);
+        const myrank_value = getMyRankingString(lb_map, interaction, selected_scope, my_rank);
 
         let lb_entry_chunk;
         if (typeof leaderboard_contents != 'string') {
