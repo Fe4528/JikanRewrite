@@ -190,13 +190,12 @@ module.exports = {
             leaderboard_contents = joinNewLine(
                 `:warning: ${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users', getLocaleTranslation(interaction.jikan_server_locale, `leaderboard_titles.${selected_scope}`))} :warning:\n`,
                 getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason') + "\n",
-                getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_extra')
+                getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_extra'),
                 `-# ${getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.no_users_reason_note')}\n`,
                 getLocaleTranslation(interaction.jikan_server_locale, 'commands.public.leaderboards.embeds.sort_footer',
                 getLocaleTranslation(interaction.jikan_server_locale, `common.${selected_value}`),
                 getLocaleTranslation(interaction.jikan_server_locale, `common.${selected_order}`))
-
-            ) 
+            );
         }
 
         const myrank_value = getMyRankingString(lb_map, interaction, selected_scope);
